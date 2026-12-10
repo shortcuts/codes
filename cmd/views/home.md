@@ -1,16 +1,25 @@
-# hey
-
-my resume is [here](/resume)
+<div class="intro">
+<h1>Clément Vannicatte</h1>
+<p class="role">Senior software engineer @ <a href="https://www.algolia.com/" target="_blank">Algolia</a></p>
+<p>Building distributed systems that ingest data at scale by day, tinkering with developer tools and open-source projects by night.</p>
+<a class="button" href="/resume" preload>read my resume</a>
+</div>
 
 ## side projects {#projects}
 
-| name                                                                                | description                                                                                                               |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [no-neck-pain.nvim](https://github.com/shortcuts/no-neck-pain.nvim)                 | buffer layout manager plugin for [Neovim](https://neovim.io/) focused on improving productivity and reducing distractions |
-| [neovim-plugin-boilerplate](https://github.com/shortcuts/neovim-plugin-boilerplate) | writing [Neovim](https://neovim.io/) plugins made easy                                                                    |
-| [pgpemu](https://github.com/shortcuts/pgpemu)                                       | esp32c3 auto-catcher emulator device for [Pokémon GO](https://pokemongo.com/)                                             |
-| [locationjoystick](https://github.com/shortcuts/locationjoystick)                   | Android app for GPS spoofing and mock locations                                                                           |
-| [radin](https://github.com/shortcuts/radin)                                         | agentic stack for those who have to save tokens                                                                           |
-| [codes](https://github.com/shortcuts/codes)                                         | my website with a funny stack: go, htmx and markdown                                                                      |
-| [clidraw](https://github.com/shortcuts/clidraw)                                     | sketch diagrams from the terminal                                                                                         |
-| [dotfiles](https://github.com/shortcuts/dotfiles)                                   | my daily driver                                                                                                           |
+- [no-neck-pain.nvim](https://github.com/shortcuts/no-neck-pain.nvim)
+  Productivity and distraction free neovim plugin to protect your neck.
+- [neovim-plugin-boilerplate](https://github.com/shortcuts/neovim-plugin-boilerplate)
+  Stack to make Neovim plugins.
+- [locationjoystick](https://github.com/shortcuts/locationjoystick)
+  Android app that fakes your GPS location.
+- [pgpemu](https://github.com/shortcuts/pgpemu)
+  Pokémon GO Plus device emulator running on an ESP32-C3 board.
+- [radin](https://github.com/shortcuts/radin)
+  Agentic software factory driven by a local backlog with a focus on token consumption optimization high output quality.
+- [dotfiles](https://github.com/shortcuts/dotfiles)
+  Everything I need on a laptop.
+- [codes](https://github.com/shortcuts/codes)
+  This funny stack website: Go, Markdown and HTMX.
+- **Anko**
+  A roguelike game about my hyper-sensitive dog, not released yet.

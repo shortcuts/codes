@@ -1,65 +1,48 @@
-# Clément Vannicatte
+<div class="resume-head">
+<div>
+<h1>Clément Vannicatte</h1>
+<p class="role">Senior Software Engineer @ Algolia<br>Passionate about distributed systems and data-intensive applications</p>
+</div>
+<p class="resume-meta">Arras, France<br><a href="https://shrtcts.fr">shrtcts.fr</a><br><a href="https://github.com/shortcuts">github.com/shortcuts</a><br><a href="https://www.linkedin.com/in/vannicatte/">linkedin.com/in/vannicatte</a></p>
+</div>
+<p class="no-print"><button class="button" type="button" onclick="window.print()">export pdf</button></p>
 
-- Senior Software Engineer @ [Algolia](https://algolia.com/) - Data Ingestion & Distributed ETL Systems
-- Located in [Arras, France](https://en.wikipedia.org/wiki/Arras)
-- French (native), English (fluent), Japanese (basic, learning)
+Senior software engineer at Algolia since 2020. I like to work on high-traffic indexing pipelines, building developer tools and tinker.
 
-## Hobbies
+## experience
 
-- [Open-Source softwares enthusiast](#projects)
-- Renovating a 1960 house
-- [Movies](https://letterboxd.com/sh0rtcts/), [Functional 3D prints](https://makerworld.com/en/@shortcuts) and weird keyboards
-- Learning and discovering new technologies
+### Algolia, Senior Software Engineer <span class="date">2020 – present</span>
 
-## Technical expertise
+- Currently working on scaling the engine to the cloud. I work on the indexing pipelines that build and maintain customer indices.
+- Previous designed and built:
+    - a multi-region [ETL platform](https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/connectors/overview/) in Go on GCP and Kubernetes. It processes 100M+ operations a day across 1B+ records for customer data ingestion.
+    - an AI data enrichment pipeline that improves record quality to improve search relevancy.
+    - an [OpenAPI-based SDK generator](https://github.com/algolia/api-clients-automation) in a pre-AI era, one specification produces client code, tests and docs for 12 APIs in 11 languages.
+- Owned production for real-time and scheduled workloads, with a focus on reliability, observability and cost control.
+- Hired and mentored engineers, reviewed designs, and was the escalation point for hard production incidents.
+- Worked on [DocSearch](https://github.com/algolia/docsearch) and [the Algolia Crawler](https://www.algolia.com/doc/tools/crawler/getting-started/overview/) in collaboration with [Meta, Vue, Laravel, Tailwind, etc.](https://docusaurus.io/blog/2021/11/21/algolia-docsearch-migration) in order to provide free search for technical documentations, powering 4,000+ sites and 100M+ searches a month.
 
-- Interested in Go, Python, C, Lua and Kubernetes, see [stack for production expertise](#stack)
-- Design and operation of data-intensive, high-throughput distributed systems
-- Strong focus on observability, monitoring pipelines, and operational tooling
-- Passionate about CLI-first workflows and open-source ecosystems
+## stack {#stack}
 
-## side projects {#projects}
+Go, Lua, Python, Kubernetes, Terraform, ArgoCD, AWS/Azure/GCP
 
-| name                                                                                | description                                                                                                               |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [no-neck-pain.nvim](https://github.com/shortcuts/no-neck-pain.nvim)                 | buffer layout manager plugin for [Neovim](https://neovim.io/) focused on improving productivity and reducing distractions |
-| [neovim-plugin-boilerplate](https://github.com/shortcuts/neovim-plugin-boilerplate) | writing [Neovim](https://neovim.io/) plugins made easy                                                                    |
-| [pgpemu](https://github.com/shortcuts/pgpemu)                                       | esp32c3 auto-catcher emulator device for [Pokémon GO](https://pokemongo.com/)                                             |
-| [locationjoystick](https://github.com/shortcuts/locationjoystick)                   | Android app for GPS spoofing and mock locations                                                                           |
-| [radin](https://github.com/shortcuts/radin)                                         | agentic stack for those who have to save tokens                                                                           |
-| [codes](https://github.com/shortcuts/codes)                                         | personal website built in Go, HTMX and Markdown                                                                           |
-| [clidraw](https://github.com/shortcuts/clidraw)                                     | sketch diagrams from the terminal                                                                                         |
-| [dotfiles](https://github.com/shortcuts/dotfiles)                                   | my daily driver                                                                                                           |
+## open source
 
-## work
-
-### (2020-Present) ~ [Algolia](https://www.linkedin.com/company/algolia/)
-
-#### Missions
-
-- Built an AI-driven data enrichment pipeline improving data quality and downstream search relevance at scale.
-- Led the design and implementation of a multi-region [ETL platform](https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/connectors/overview/) in Go on GCP/Kubernetes, processing 100M+ daily operations across 1B+ records, powering large-scale customer data ingestion.
-- Owned production operation of a high-throughput distributed system with real-time and scheduled workloads; strong emphasis on reliability, observability, and cost control.
-- Designed and maintained an [OpenAPI-driven SDK generation platform](https://github.com/algolia/api-clients-automation), producing clients, tests, and documentation for 12 APIs across 11 languages, reducing manual maintenance and inconsistencies.
-- Shipped and scaled [DocSearch](https://github.com/algolia/docsearch), [collaborating directly](https://docusaurus.io/blog/2021/11/21/algolia-docsearch-migration) with major open-source ecosystems (Meta, Vue, Laravel, Tailwind), and migrating the [DocSearch Python web scraper](https://github.com/algolia/docsearch-scraper) to the [Algolia Crawler](https://www.algolia.com/doc/tools/crawler/getting-started/overview/), covering 4000+ active implementations and 100M+ monthly searches, driving adoption and long-term maintainability.
-- Mentored and hired engineers, reviewed designs, and acted as an escalation point for complex production issues.
-
-#### Stack {#stack}
-
-- **CI/CD**: GitHub Actions, ArgoCD
-- **Containerization & orchestration**: Docker, Kubernetes
-- **Frameworks**: React, Preact, Vue
-- **GCP**: Pub/Sub, CloudSQL, BigQuery, GCS, Bigtable, Cloud Run
-- **Languages**: Go, Java, JavaScript, Python (plus C#, Dart, Kotlin, PHP, Ruby, Scala, Swift for SDK generation)
-- **Storage**: Redis, PostgreSQL
-- **Tools**: Terraform, OpenAPI
+- [no-neck-pain.nvim](https://github.com/shortcuts/no-neck-pain.nvim): productivity and distraction free neovim plugin to protect your neck
+- [pgpemu](https://github.com/shortcuts/pgpemu): Pokémon GO Plus device emulator running on an ESP32-C3 board.
+- [locationjoystick](https://github.com/shortcuts/locationjoystick): android app that fakes your GPS location
+- [radin](https://github.com/shortcuts/radin): agentic software factory driven by a backlog with a focus on token consumption optimization high output quality.
 
 ## education
 
-### (2018-2021) ~ [42](https://42.fr/)
+### 42, Architecte en technologie du numérique <span class="date">2018 – 2021</span>
 
-> Software Engineer Program | Architecte en technologie du Numérique
+### Université Polytechnique Hauts-de-France, DEUST in information systems <span class="date">2016 – 2018</span>
 
-### (2016-2018) ~ [Université Polytechnique Hauts-de-France](https://www.uphf.fr/)
+## languages
 
-> DEUST Information Systems | Informatique d'Organisation et Systèmes d'Information
+French, native · English, fluent
+
+## interests
+
+Renovating a 1960 house, [movies](https://letterboxd.com/sh0rtcts/), [functional 3D prints](https://makerworld.com/en/@shortcuts), weird keyboards and indie games.

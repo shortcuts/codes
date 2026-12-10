@@ -1,4 +1,4 @@
-# shortcuts.codes
+# shrtcts.fr
 
 Personal site, Go backend, Markdown content, HTMX frontend, runs on rpi5.
 

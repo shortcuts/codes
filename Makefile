@@ -32,7 +32,7 @@ lint-md: ## Lint Markdown files
 ##@ Development
 
 build: ## Builds the service
-	cd cmd && ko build . --bare --platform=linux/arm64
+	cd cmd && DOCKER_HOST=$$(docker context inspect --format '{{.Endpoints.docker.Host}}') ko build . --bare --platform=linux/arm64
 
 clean: ## Cleans the bin folder.
 	rm -r .bin/ || true
@@ -47,6 +47,7 @@ start: stop build ## Stops everything, build for prod, starts the image.
 	docker compose up -d
 
 stop: ## Stops leftover services.
+	docker compose down
 	kill $$(lsof -t -i:1313) || true
 
 test: ## Runs the test suites in watch mode.

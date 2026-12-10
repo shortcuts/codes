@@ -1,4 +1,4 @@
-# shortcuts.codes
+# shrtcts.fr
 
 A discovery project (and weird stack) for my personal website running on a rpi 5, using:
 
