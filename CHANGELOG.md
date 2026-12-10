@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/shortcuts/codes/compare/v1.11.0...v1.11.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **content:** cleanup ([6ac5749](https://github.com/shortcuts/codes/commit/6ac57495954a5d472ee631039bff3ec30359db8c))
+
 ## [1.11.0](https://github.com/shortcuts/codes/compare/v1.10.0...v1.11.0) (2026-12-10)
 
 
