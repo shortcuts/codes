@@ -1,8 +1,6 @@
 <div class="intro">
 <h1>Clément Vannicatte</h1>
 <p class="role">Senior software engineer @ <a href="https://www.algolia.com/" target="_blank">Algolia</a></p>
-<p>Building distributed systems that ingest data at scale by day, tinkering with developer tools and open-source projects by night.</p>
-<a class="button" href="/resume" preload>read my resume</a>
 </div>
 
 ## side projects {#projects}

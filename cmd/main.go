@@ -32,19 +32,13 @@ var routes = []route{
 		path:        "",
 		filename:    "home.md",
 		title:       "Clément Vannicatte · senior software engineer @ Algolia",
-		description: "Clément Vannicatte, senior software engineer at Algolia. Distributed systems, data-intensive applications and developer tools, mostly in Go.",
+		description: "Clément Vannicatte, senior software engineer at Algolia. Distributed systems, data-intensive applications and developer tools.",
 	},
 	{
 		path:        "resume",
 		filename:    "resume.md",
 		title:       "Resume · Clément Vannicatte",
-		description: "Resume of Clément Vannicatte, senior software engineer at Algolia: multi-region ETL in Go on GCP and Kubernetes, SDK generation for 11 languages, DocSearch.",
-	},
-	{
-		path:        "movies",
-		filename:    "movies.md",
-		title:       "Movies · Clément Vannicatte",
-		description: "Movies Clément Vannicatte has watched, imported from Letterboxd.",
+		description: "Resume of Clément Vannicatte, senior software engineer at Algolia. Distributed systems, data-intensive applications and developer tools.",
 	},
 }
 

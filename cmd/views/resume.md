@@ -1,13 +1,14 @@
 <div class="resume-head">
 <div>
 <h1>Clément Vannicatte</h1>
-<p class="role">Senior Software Engineer @ Algolia<br>Passionate about distributed systems and data-intensive applications</p>
+<p class="role">Distributed systems and data-intensive applications</p>
 </div>
-<p class="resume-meta">Arras, France<br><a href="https://shrtcts.fr">shrtcts.fr</a><br><a href="https://github.com/shortcuts">github.com/shortcuts</a><br><a href="https://www.linkedin.com/in/vannicatte/">linkedin.com/in/vannicatte</a></p>
+<p class="resume-meta">Arras, France<br><a href="https://shrtcts.fr">shrtcts.fr</a><br><a href="https://github.com/shortcuts">github.com/shortcuts</a><br><a href="https://www.linkedin.com/in/vannicatte/">linkedin.com/in/vannicatte</a><br><button class="link-button no-print" type="button" onclick="document.fonts.load('1em \'IBM Plex Sans\'').then(() => window.print())">export pdf</button></p>
 </div>
-<p class="no-print"><button class="button" type="button" onclick="window.print()">export pdf</button></p>
 
-Senior software engineer at Algolia since 2020. I like to work on high-traffic indexing pipelines, building developer tools and tinker.
+## introduction
+
+I like to work on high-traffic indexing pipelines, building tools to improve developer experience and productivity.
 
 ## experience
 
@@ -35,9 +36,9 @@ Go, Lua, Python, Kubernetes, Terraform, ArgoCD, AWS/Azure/GCP
 
 ## education
 
-### 42, Architecte en technologie du numérique <span class="date">2018 – 2021</span>
+### <span>42<span class="sub">Architecte en technologie du numérique</span></span><span class="date">2018 – 2021</span>
 
-### Université Polytechnique Hauts-de-France, DEUST in information systems <span class="date">2016 – 2018</span>
+### <span>Université Polytechnique Hauts-de-France<span class="sub">DEUST in information systems</span></span><span class="date">2016 – 2018</span>
 
 ## languages
 
@@ -45,4 +46,4 @@ French, native · English, fluent
 
 ## interests
 
-Renovating a 1960 house, [movies](https://letterboxd.com/sh0rtcts/), [functional 3D prints](https://makerworld.com/en/@shortcuts), weird keyboards and indie games.
+Renovating my 1960 house, [movies](https://letterboxd.com/sh0rtcts/), [functional 3D prints](https://makerworld.com/en/@shortcuts), weird keyboards and indie games.

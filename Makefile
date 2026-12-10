@@ -41,6 +41,7 @@ clean: ## Cleans the bin folder.
 	docker image rm -f $$(docker image ls ko.local -q) || true
 
 dev: stop ## Runs the service in watch mode
+	-kill $$(lsof -t -iTCP:1313 -sTCP:LISTEN)
 	DEV=true gow -e=go,mod,html,css,md,js run cmd/main.go
 
 start: stop build ## Stops everything, build for prod, starts the image.
@@ -48,7 +49,6 @@ start: stop build ## Stops everything, build for prod, starts the image.
 
 stop: ## Stops leftover services.
 	docker compose down
-	kill $$(lsof -t -i:1313) || true
 
 test: ## Runs the test suites in watch mode.
 	gow test -timeout 30s -race github.com/shortcuts/codes/cmd/...
