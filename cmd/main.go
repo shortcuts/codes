@@ -18,31 +18,37 @@ import (
 	"github.com/shortcuts/codes/internal/template"
 )
 
+const siteURL = "https://shrtcts.fr"
+
 type route struct {
-	path     string
-	filename string
+	path        string
+	filename    string
+	title       string
+	description string
 }
 
 var routes = []route{
 	{
-		path:     "",
-		filename: "home.md",
+		path:        "",
+		filename:    "home.md",
+		title:       "Clément Vannicatte · senior software engineer @ Algolia",
+		description: "Clément Vannicatte, senior software engineer at Algolia. Distributed systems, data-intensive applications and developer tools, mostly in Go.",
 	},
 	{
-		path:     "resume",
-		filename: "resume.md",
+		path:        "resume",
+		filename:    "resume.md",
+		title:       "Resume · Clément Vannicatte",
+		description: "Resume of Clément Vannicatte, senior software engineer at Algolia: multi-region ETL in Go on GCP and Kubernetes, SDK generation for 11 languages, DocSearch.",
 	},
 	{
-		path:     "movies",
-		filename: "movies.md",
-	},
-	{
-		path:     "links",
-		filename: "links.md",
+		path:        "movies",
+		filename:    "movies.md",
+		title:       "Movies · Clément Vannicatte",
+		description: "Movies Clément Vannicatte has watched, imported from Letterboxd.",
 	},
 }
 
-//go:embed views/*.md views/*.html scripts/*.js css/*.css img/*.png img/*.jpg img/favicon.ico img/site.webmanifest
+//go:embed views/*.md views/*.html scripts/*.js css/*.css fonts/*.woff2 img/*.png img/*.jpg img/favicon.ico img/site.webmanifest
 var views embed.FS
 
 type server struct {
@@ -70,6 +76,7 @@ func newServer() *server {
 	server.router.Use(
 		middleware.Recover(),
 		middleware.Secure(),
+		middleware.Gzip(),
 		middleware.RemoveTrailingSlash(),
 		middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(
 			rate.Limit(20),
@@ -108,7 +115,41 @@ func newServer() *server {
 		},
 	}))
 
+	server.router.Use(func(next echo.HandlerFunc) echo.HandlerFunc {
+		return func(c echo.Context) error {
+			if strings.HasPrefix(c.Request().URL.Path, "/assets/") {
+				// shortcut: asset names carry no content hash, so keep the cache short; hash names to cache for a year.
+				c.Response().Header().Set("Cache-Control", "public, max-age=3600")
+			}
+
+			return next(c)
+		}
+	})
+
 	server.router.StaticFS("/assets", views)
+
+	// /links moved into the footer of every page; keep old links working.
+	server.router.GET("/links", func(c echo.Context) error {
+		return c.Redirect(http.StatusMovedPermanently, "/#links")
+	})
+
+	server.router.GET("/robots.txt", func(c echo.Context) error {
+		return c.String(http.StatusOK, "User-agent: *\nAllow: /\n\nSitemap: "+siteURL+"/sitemap.xml\n")
+	})
+
+	server.router.GET("/sitemap.xml", func(c echo.Context) error {
+		var b strings.Builder
+
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+
+		for _, r := range routes {
+			b.WriteString("  <url><loc>" + siteURL + "/" + r.path + "</loc></url>\n")
+		}
+
+		b.WriteString("</urlset>\n")
+
+		return c.Blob(http.StatusOK, "application/xml; charset=utf-8", []byte(b.String()))
+	})
 
 	server.router.Renderer = template.NewTemplate(&views)
 
@@ -120,8 +161,12 @@ func newServer() *server {
 	}
 
 	server.router.RouteNotFound("*", func(c echo.Context) error {
-		c.Response().Header().Add("Last-Modified", server.lastModified)
-		return c.Render(http.StatusOK, "layout", map[string]any{"Content": content})
+		return c.Render(http.StatusNotFound, "layout", map[string]any{
+			"Content": content,
+			"Title":   "Not found · Clément Vannicatte",
+			"Path":    "",
+			"NoIndex": true,
+		})
 	})
 
 	return server
@@ -135,7 +180,13 @@ func (s *server) registerRoute(route route) error {
 
 	s.router.GET(fmt.Sprintf("/%s", route.path), func(c echo.Context) error {
 		c.Response().Header().Add("Last-Modified", s.lastModified)
-		return c.Render(http.StatusOK, "layout", map[string]any{"Content": content})
+		return c.Render(http.StatusOK, "layout", map[string]any{
+			"Content":     content,
+			"Title":       route.title,
+			"Description": route.description,
+			"Canonical":   siteURL + "/" + route.path,
+			"Path":        "/" + route.path,
+		})
 	})
 
 	return nil

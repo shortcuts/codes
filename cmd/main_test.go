@@ -28,16 +28,34 @@ func TestRoutes(t *testing.T) {
 	}
 }
 
-func TestNotFound(t *testing.T) {
+func TestServerPaths(t *testing.T) {
 	s := newServer()
 	defer s.close()
 
-	req := httptest.NewRequest(http.MethodGet, "/does-not-exist", nil)
-	rec := httptest.NewRecorder()
+	tests := []struct {
+		path     string
+		status   int
+		location string
+	}{
+		// a 200 here makes search engines index the error page as a soft 404.
+		{path: "/does-not-exist", status: http.StatusNotFound},
+		{path: "/links", status: http.StatusMovedPermanently, location: "/#links"},
+		{path: "/robots.txt", status: http.StatusOK},
+		{path: "/sitemap.xml", status: http.StatusOK},
+	}
 
-	s.router.ServeHTTP(rec, req)
+	for _, tt := range tests {
+		req := httptest.NewRequest(http.MethodGet, tt.path, nil)
+		rec := httptest.NewRecorder()
 
-	if rec.Code != http.StatusOK {
-		t.Errorf("got status %d, want %d", rec.Code, http.StatusOK)
+		s.router.ServeHTTP(rec, req)
+
+		if rec.Code != tt.status {
+			t.Errorf("GET %s: got status %d, want %d", tt.path, rec.Code, tt.status)
+		}
+
+		if got := rec.Header().Get("Location"); got != tt.location {
+			t.Errorf("GET %s: got Location %q, want %q", tt.path, got, tt.location)
+		}
 	}
 }
