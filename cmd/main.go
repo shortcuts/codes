@@ -37,7 +37,7 @@ var routes = []route{
 	{
 		path:        "resume",
 		filename:    "resume.md",
-		title:       "Resume · Clément Vannicatte",
+		title:       "Resume · Clément Vannicatte, senior software engineer",
 		description: "Resume of Clément Vannicatte, senior software engineer at Algolia. Distributed systems, data-intensive applications and developer tools.",
 	},
 	{

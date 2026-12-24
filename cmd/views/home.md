@@ -1,7 +1,7 @@
 <div class="intro">
 <h1>Clément Vannicatte</h1>
 <p class="role">Senior software engineer @ <a href="https://www.algolia.com/" target="_blank">Algolia</a></p>
-<p>I build indexing pipelines at work, and small open source tools at home.</p>
+<p>I work on indexing pipelines, and I maintain the open source projects below.</p>
 <p><a class="button" href="https://github.com/shortcuts" target="_blank" rel="me"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>View my GitHub</a></p>
 </div>
 
@@ -20,7 +20,7 @@
 - [quickadd-menubar](https://quickadd.shrtcts.fr) [source](https://github.com/shortcuts/obsidian-quickadd-macos-menubar)
   Mac menu bar prompt on top of the QuickAdd plugin for Obsidian.
 - [dotfiles](/dotfiles) [source](https://github.com/shortcuts/dotfiles)
-  Everything I need on a laptop.
+  My macOS setup: Neovim, fish, AeroSpace and Claude Code.
 - [codes](https://github.com/shortcuts/codes)
   This website: Go, Markdown and HTMX.
 - **anko**

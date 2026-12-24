@@ -248,6 +248,7 @@ th {
 
   nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
   }
 
@@ -414,6 +415,10 @@ th {
 
   #header nav a {
     padding-inline: 4px;
+  }
+
+  .resume-head > div {
+    flex-basis: 100%;
   }
 
   /* a phone has no hover, so the rows need no room for the cube */
@@ -601,6 +606,7 @@ footer {
   /* lets the title column shrink so the contact block stays on the right */
   > div {
     flex: 1 1 18rem;
+    min-width: 0;
   }
 
   h1 {
@@ -615,6 +621,7 @@ footer {
 
 .resume-meta {
   margin: 0;
+  overflow-wrap: anywhere;
   color: var(--muted);
 }
 

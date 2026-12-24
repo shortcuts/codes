@@ -1,7 +1,7 @@
 <div class="intro">
 <h1>dotfiles</h1>
-<p class="role">Two Macs, one script.</p>
-<p>This is the setup I use every day: one MacBook on Apple silicon, and one Intel Mac mini that runs coding agents. Everything lives in <code>~/.config</code>.</p>
+<p class="role">macOS setup for two Macs, installed by one script.</p>
+<p>I use it on one MacBook on Apple silicon, and one Intel Mac mini that runs coding agents. Everything lives in <code>~/.config</code>.</p>
 <p><a class="button" href="https://github.com/shortcuts/dotfiles" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>View on GitHub</a></p>
 <p class="keys">Move between the panes with <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>.</p>
 </div>
