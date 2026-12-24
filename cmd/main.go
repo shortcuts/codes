@@ -40,6 +40,12 @@ var routes = []route{
 		title:       "Resume · Clément Vannicatte",
 		description: "Resume of Clément Vannicatte, senior software engineer at Algolia. Distributed systems, data-intensive applications and developer tools.",
 	},
+	{
+		path:        "dotfiles",
+		filename:    "dotfiles.md",
+		title:       "macOS dotfiles: Neovim, fish, AeroSpace and Claude Code",
+		description: "My macOS dotfiles for two Macs: Neovim, the fish shell, AeroSpace, mise and Claude Code, installed by one script on Apple silicon or Intel.",
+	},
 }
 
 //go:embed views/*.md views/*.html scripts/*.js css/*.css fonts/*.woff2 img/*.png img/*.jpg img/favicon.ico img/site.webmanifest

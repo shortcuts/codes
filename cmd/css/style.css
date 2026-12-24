@@ -1,5 +1,11 @@
 /* https://coolors.co/503b31-654a3e-ffe6a7-ede0d4-aa8474-c1a69a-e1cbb7-191310-251c18 */
 @font-face {
+  font-family: 'Departure Mono';
+  font-display: swap;
+  src: url('/assets/fonts/departure-mono.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'Fira Code';
   font-style: normal;
   font-display: swap;
@@ -34,6 +40,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --cube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffe6a7' d='M20 2l18 10-18 10L2 12z'/%3E%3Cpath fill='%23aa8474' d='M2 12l18 10v16L2 28z'/%3E%3Cpath fill='%23654a3e' d='M20 22l18-10v16L20 38z'/%3E%3C/svg%3E");
 
+  --page: 52rem;
+
   color-scheme: dark light;
 }
 
@@ -48,8 +56,10 @@
 }
 
 html {
-  font-family: 'Fira Code', ui-monospace, monospace;
-  font-optical-sizing: auto;
+  /* Departure Mono is drawn on an 11 px grid: other sizes than its multiples blur the pixels. 16.5 is sharp at 2x. */
+  font-family: 'Departure Mono', ui-monospace, monospace;
+  font-size: 16.5px;
+  font-synthesis: none;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -70,8 +80,93 @@ h4 {
   text-wrap: balance;
 }
 
+h1,
+h2,
+h3,
+h4,
+strong,
+b,
+th {
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 44px;
+}
+
 h2 {
   margin-top: 3rem;
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 16.5px;
+}
+
+strong,
+b {
+  color: var(--highlight);
+}
+
+/* Each heading reads as the command that printed what follows. */
+#content h2::before {
+  content: '$ cat ' / '';
+  color: var(--accent);
+}
+
+#content #projects::before {
+  content: '$ ls ' / '';
+}
+
+code,
+kbd,
+pre {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--highlight);
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Square steps at the corners, from four shadows of one pixel block. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  margin: 8px 4px;
+  padding: 0 16px;
+  text-decoration: none;
+  background: var(--highlight);
+  box-shadow:
+    0 -4px var(--highlight),
+    0 4px var(--highlight),
+    -4px 0 var(--highlight),
+    4px 0 var(--highlight);
+
+  &,
+  &:link,
+  &:visited,
+  &:hover {
+    color: #191310;
+  }
+
+  &:active {
+    transform: translateY(4px);
+  }
+
+  &:focus-visible {
+    outline-offset: 8px;
+  }
+
+  .icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
 }
 
 img {
@@ -128,7 +223,7 @@ th {
 #header,
 #content,
 .footer-grid {
-  max-width: 52rem;
+  max-width: var(--page);
   margin-inline: auto;
   padding-inline: 20px;
 }
@@ -147,7 +242,6 @@ th {
   border-bottom: 1px solid var(--line);
 
   .brand {
-    font-weight: 700;
     color: var(--highlight);
     text-decoration: none;
   }
@@ -190,12 +284,16 @@ th {
 
 .intro {
   h1 {
-    margin: 0 0 8px;
-    font-size: clamp(28px, 7vw, 44px);
+    margin: 0 0 11px;
+  }
+
+  p {
+    max-width: 38em;
+    margin: 0 0 16px;
+    color: var(--muted);
   }
 
   .role {
-    margin: 0 0 16px;
     color: var(--highlight);
   }
 }
@@ -209,7 +307,6 @@ th {
   li {
     position: relative;
     padding: 12px 12px 12px 52px;
-    font-size: 14px;
     line-height: 1.5;
     color: var(--muted);
     transition: background-color 0.15s ease;
@@ -242,34 +339,157 @@ th {
 
   a,
   strong {
-    font-size: 16px;
-    font-weight: 700;
     color: var(--highlight);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
 
   /* the whole row is the link target */
-  a::after {
+  a:first-of-type::after {
     content: '';
     position: absolute;
     inset: 0;
   }
 
-  a:focus-visible {
+  /* the second link sits above the row link */
+  a + a {
+    position: relative;
+    z-index: 1;
+    float: right;
+    padding: 4px 0 4px 16px;
+    margin-top: -4px;
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  a:first-of-type:focus-visible {
     outline: none;
   }
 
-  li:has(a:focus-visible) {
+  li:has(a:first-of-type:focus-visible) {
     outline: 2px solid var(--highlight);
     outline-offset: -2px;
   }
+}
 
-  code {
-    font-family: inherit;
-    font-size: 12px;
-    white-space: nowrap;
-    color: var(--accent);
+#prompt {
+  margin-top: 33px;
+
+  output {
+    display: block;
+    min-height: 1.6em;
+    color: var(--highlight);
+    white-space: pre-wrap;
+  }
+
+  label {
+    color: var(--muted);
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 0 0 2ch;
+    border: 0;
+    border-bottom: 4px solid var(--line);
+    border-radius: 0;
+    outline: 0;
+    font: inherit;
+    color: var(--highlight);
+    caret-color: var(--highlight);
+    caret-shape: block;
+    background: linear-gradient(var(--accent), var(--accent)) 0 50% / 8px 8px no-repeat;
+  }
+
+  input:focus {
+    border-color: var(--highlight);
+  }
+}
+
+@media (max-width: 480px) {
+  #header nav {
+    margin-left: -12px;
+  }
+
+  #header nav a {
+    padding-inline: 4px;
+  }
+
+  /* a phone has no hover, so the rows need no room for the cube */
+  #projects + ul li {
+    padding-inline: 0;
+  }
+
+  #projects + ul li::before {
+    content: none;
+  }
+}
+
+@media (scripting: none) {
+  #prompt,
+  .keys {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+
+/* dotfiles: a tiled screen, as AeroSpace and borders draw it on the desktop. */
+body:has(.panes) {
+  --page: 78rem;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 16px;
+  margin: 40px 4px 0;
+
+  > section {
+    padding: 16px 20px;
+    background: var(--bg);
+    box-shadow:
+      0 -4px var(--line),
+      0 4px var(--line),
+      -4px 0 var(--line),
+      4px 0 var(--line);
+    color: var(--muted);
+    outline: 0;
+    scroll-margin: 80px 0 20px;
+  }
+
+  > section:focus,
+  > section:focus-within,
+  &:not(:focus-within) > section:first-child {
+    box-shadow:
+      0 -4px var(--highlight),
+      0 4px var(--highlight),
+      -4px 0 var(--highlight),
+      4px 0 var(--highlight);
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  h2 {
+    margin: 0 0 11px;
+  }
+
+  p,
+  ul,
+  pre {
+    margin: 0 0 11px;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
   }
 }
 
@@ -290,8 +510,7 @@ footer {
 
   .handle {
     margin: 0 0 8px;
-    font-size: clamp(40px, 9vw, 72px);
-    font-weight: 700;
+    font-size: clamp(44px, 9vw, 66px);
     line-height: 1;
     color: var(--highlight);
   }
@@ -303,8 +522,7 @@ footer {
 
   h2 {
     margin: 0 0 8px;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 16.5px;
     color: var(--accent);
   }
 
@@ -397,7 +615,6 @@ footer {
 
 .resume-meta {
   margin: 0;
-  font-size: 14px;
   color: var(--muted);
 }
 
@@ -424,8 +641,6 @@ footer {
 
 .sub {
   display: block;
-  font-size: 0.9em;
-  font-weight: 400;
   color: var(--muted);
 }
 
@@ -437,8 +652,6 @@ h3:has(.date) {
 }
 
 .date {
-  font-weight: 400;
-  font-size: 0.9em;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -469,6 +682,21 @@ h3:has(.date) {
   footer,
   .no-print {
     display: none;
+  }
+
+  #content h2::before {
+    content: none;
+  }
+
+  h1,
+  h3,
+  strong {
+    font-weight: 700;
+  }
+
+  .sub,
+  .date {
+    font-weight: 400;
   }
 
   #content {

@@ -14,8 +14,8 @@
     <meta property="og:url" content="{{ .Canonical }}" />
     <meta property="og:title" content="{{ .Title }}" />
     <meta property="og:description" content="{{ .Description }}" />
-    <meta property="og:image" content="https://shrtcts.fr/assets/img/android-chrome-512x512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://shrtcts.fr/assets/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@sh0rtcts" />
     {{ end }}
 
@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png" />
     <link rel="manifest" href="/assets/img/site.webmanifest" />
 
-    <link rel="preload" href="/assets/fonts/fira-code.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link href="/assets/css/style.css" rel="stylesheet" />
 
     <script type="application/ld+json">
@@ -50,6 +50,7 @@
 
     <script defer src="/assets/scripts/htmx.min.js"></script>
     <script defer src="/assets/scripts/htmx-ext-preload.js"></script>
+    <script defer src="/assets/scripts/terminal.js"></script>
   </head>
   <body hx-ext="preload" hx-boost="true">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -70,6 +71,7 @@
       <nav aria-label="Main">
         <a href="/" preload {{ if eq .Path "/" }}aria-current="page"{{ end }}>home</a>
         <a href="/resume" preload {{ if eq .Path "/resume" }}aria-current="page"{{ end }}>resume</a>
+        <a href="/dotfiles" preload {{ if eq .Path "/dotfiles" }}aria-current="page"{{ end }}>dotfiles</a>
       </nav>
     </header>
 

@@ -3,7 +3,7 @@
 <h1>Clément Vannicatte</h1>
 <p class="role">Distributed systems and data-intensive applications</p>
 </div>
-<p class="resume-meta">Arras, France<br><a href="https://shrtcts.fr">shrtcts.fr</a><br><a href="https://github.com/shortcuts">github.com/shortcuts</a><br><a href="https://www.linkedin.com/in/vannicatte/">linkedin.com/in/vannicatte</a><br><button class="link-button no-print" type="button" onclick="document.fonts.load('1em \'IBM Plex Sans\'').then(() => window.print())">export pdf</button></p>
+<p class="resume-meta">Arras, France<br><a href="https://shrtcts.fr">shrtcts.fr</a><br><a href="https://github.com/shortcuts">github.com/shortcuts</a><br><a href="https://www.linkedin.com/in/vannicatte/">linkedin.com/in/vannicatte</a><br><button class="link-button no-print" type="button" onclick="Promise.all(['IBM Plex Sans', 'Fira Code'].map((f) => document.fonts.load('1em \'' + f + '\''))).then(() => window.print())">export pdf</button></p>
 </div>
 
 ## introduction
