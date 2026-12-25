@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.12.0](https://github.com/shortcuts/codes/compare/v1.11.1...v1.12.0) (2026-12-25)
+
+
+### Features
+
+* **content:** turn the site into a pixel terminal and add a dotfiles page ([fe841d8](https://github.com/shortcuts/codes/commit/fe841d888f8215f8caf95a6b07f3133b41c92cce))
+
+
+### Bug Fixes
+
+* **content:** state plain facts and fit narrow screens ([6131948](https://github.com/shortcuts/codes/commit/613194836f5425f08a8ebb133d401a5a2b346cab))
+
 ## [1.11.1](https://github.com/shortcuts/codes/compare/v1.11.0...v1.11.1) (2026-12-10)
 
 
